@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Inspect or edit an assigned campus event dossier, track its approval route, read reviewer notes, or recall a submission to draft."
+    />
+    <title>Event Dossier — Obsidian Ledger</title>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script>
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="../../css/pages/president.css" />
+  </head>
+  <body class="theme-president">
+    <a href="#main-content" class="pres-skip-link">Skip to main content</a>
+
+    <div class="app-shell">
+      <header class="pres-edit-header">
+        <a href="dashboard.html" class="pres-edit-back" aria-label="Back to President Dashboard">
+          <iconify-icon icon="lucide:arrow-left" class="text-xl" aria-hidden="true"></iconify-icon>
+          <span id="edit-header-title" class="pres-edit-back-title">Nocturne ’24</span>
+        </a>
+        <span id="edit-header-status" class="pres-status-pill pres-status-pill--teacher">With Teacher</span>
+      </header>
+
+      <main id="main-content" class="pres-edit-main">
+        <p id="edit-eyebrow" class="eyebrow">Event dossier · Review state</p>
+        <h1 id="edit-page-heading" class="pres-edit-title">Event details are locked</h1>
+
+        <!-- Status / Lock Banner -->
+        <section id="edit-banner" class="pres-lock-banner" aria-labelledby="edit-banner-heading">
+          <iconify-icon id="edit-banner-icon" icon="lucide:lock" class="pres-lock-icon" aria-hidden="true"></iconify-icon>
+          <div>
+            <h2 id="edit-banner-heading" class="pres-lock-heading">This event is currently in review.</h2>
+            <p id="edit-banner-copy" class="pres-lock-copy">
+              Editing is locked while Prof. Sarah Jenkins reviews your event details and preliminary budget. If changes are necessary, request a draft recall.
+            </p>
+            <div id="edit-banner-actions">
+              <button type="button" id="btn-request-recall" class="pres-recall-btn">
+                Request draft recall
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Two-Column Grid -->
+        <div class="pres-edit-grid">
+          <!-- Left: Locked Summary OR Editable Form -->
+          <div>
+            <!-- Locked Read-Only Summary -->
+            <section id="locked-summary-view" class="pres-dossier-summary" aria-labelledby="summary-event-title">
+              <h2 id="summary-event-title" class="pres-dossier-summary-title">Nocturne ’24 — Annual Arts Evening</h2>
+              <p id="summary-event-desc" class="pres-dossier-summary-desc">
+                An evening of student performance, original music, and collaborative art across the college.
+              </p>
+
+              <dl class="pres-summary-meta-grid">
+                <div class="pres-summary-meta-box">
+                  <dt class="pres-summary-meta-label">Schedule</dt>
+                  <dd id="summary-schedule" class="pres-summary-meta-val pres-summary-meta-val--mono">21 SEP 2024 · 17:00–21:00</dd>
+                </div>
+                <div class="pres-summary-meta-box">
+                  <dt class="pres-summary-meta-label">Venue</dt>
+                  <dd id="summary-venue" class="pres-summary-meta-val">Main Hall</dd>
+                </div>
+                <div class="pres-summary-meta-box">
+                  <dt class="pres-summary-meta-label">Category</dt>
+                  <dd id="summary-category" class="pres-summary-meta-val">Cultural</dd>
+                </div>
+                <div class="pres-summary-meta-box">
+                  <dt class="pres-summary-meta-label">Capacity</dt>
+                  <dd id="summary-capacity" class="pres-summary-meta-val pres-summary-meta-val--mono">150 STUDENTS</dd>
+                </div>
+              </dl>
+            </section>
+
+            <!-- Editable Draft Form (Shown when status === "Draft") -->
+            <form
+              id="edit-event-form"
+              class="pres-edit-form-card"
+              aria-labelledby="edit-form-heading"
+              hidden
+              novalidate
+            >
+              <div class="pres-section-head">
+                <span class="pres-step-num pres-step-num--primary" aria-hidden="true">
+                  <iconify-icon icon="lucide:pencil"></iconify-icon>
+                </span>
+                <div>
+                  <h2 id="edit-form-heading" class="pres-section-heading">Edit event details</h2>
+                  <p class="pres-section-sub">Update fields below and save or resubmit for review.</p>
+                </div>
+              </div>
+
+              <div class="pres-section-body">
+                <div class="pres-field">
+                  <label for="edit-title" class="pres-field-label">
+                    Event title <span class="pres-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="edit-title"
+                    name="title"
+                    class="pres-input"
+                    minlength="3"
+                    maxlength="120"
+                    aria-describedby="edit-title-error"
+                    required
+                  />
+                  <span id="edit-title-error" class="pres-field-error" hidden></span>
+                </div>
+
+                <div class="pres-field">
+                  <label for="edit-description" class="pres-field-label">
+                    Description <span class="pres-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="edit-description"
+                    name="description"
+                    class="pres-textarea"
+                    minlength="20"
+                    maxlength="750"
+                    aria-describedby="edit-desc-count edit-desc-error"
+                    required
+                  ></textarea>
+                  <div class="pres-field-footer">
+                    <span id="edit-desc-count" class="pres-field-hint">0 / 750 characters</span>
+                    <span id="edit-desc-error" class="pres-field-error" hidden></span>
+                  </div>
+                </div>
+
+                <div class="pres-grid-2">
+                  <div class="pres-field">
+                    <label for="edit-category" class="pres-field-label">
+                      Category <span class="pres-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="edit-category"
+                      name="category"
+                      class="pres-select"
+                      aria-describedby="edit-category-error"
+                      required
+                    >
+                      <option value="Cultural">Cultural</option>
+                      <option value="Academic">Academic</option>
+                      <option value="Workshop">Workshop</option>
+                      <option value="Technical">Technical</option>
+                      <option value="Seminar">Seminar</option>
+                      <option value="Sports">Sports</option>
+                    </select>
+                    <span id="edit-category-error" class="pres-field-error" hidden></span>
+                  </div>
+
+                  <div class="pres-field">
+                    <label for="edit-capacity" class="pres-field-label">
+                      Maximum capacity <span class="pres-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="number"
+                      id="edit-capacity"
+                      name="capacity"
+                      class="pres-input pres-input--mono"
+                      min="1"
+                      max="5000"
+                      inputmode="numeric"
+                      aria-describedby="edit-capacity-error"
+                      required
+                    />
+                    <span id="edit-capacity-error" class="pres-field-error" hidden></span>
+                  </div>
+                </div>
+
+                <div class="pres-grid-3">
+                  <div class="pres-field">
+                    <label for="edit-date" class="pres-field-label">
+                      Date <span class="pres-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="date"
+                      id="edit-date"
+                      name="date"
+                      class="pres-input"
+                      aria-describedby="edit-date-error"
+                      required
+                    />
+                    <span id="edit-date-error" class="pres-field-error" hidden></span>
+                  </div>
+
+                  <div class="pres-field">
+                    <label for="edit-time" class="pres-field-label">
+                      Start <span class="pres-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="time"
+                      id="edit-time"
+                      name="time"
+                      class="pres-input pres-input--mono"
+                      aria-describedby="edit-time-error"
+                      required
+                    />
+                    <span id="edit-time-error" class="pres-field-error" hidden></span>
+                  </div>
+
+                  <div class="pres-field">
+                    <label for="edit-venue" class="pres-field-label">
+                      Venue <span class="pres-required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="edit-venue"
+                      name="venue"
+                      class="pres-select"
+                      aria-describedby="edit-venue-error"
+                      required
+                    >
+                      <option value="Main Hall">Main Hall</option>
+                      <option value="Main Auditorium">Main Auditorium</option>
+                      <option value="Innovation Studio">Innovation Studio</option>
+                      <option value="Block C Lab">Block C Lab</option>
+                      <option value="Heritage Room">Heritage Room</option>
+                      <option value="Studio 2">Studio 2</option>
+                      <option value="Amphitheatre">Amphitheatre</option>
+                      <option value="Founder’s Quad">Founder’s Quad</option>
+                    </select>
+                    <span id="edit-venue-error" class="pres-field-error" hidden></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pres-edit-form-actions">
+                <p id="edit-form-status" class="pres-form-status" role="status" aria-live="polite"></p>
+                <div class="pres-action-buttons">
+                  <button type="button" id="btn-save-edits" class="pres-btn-secondary">Save Draft</button>
+                  <button type="submit" id="btn-resubmit-review" class="pres-btn-primary">
+                    <span>Submit for Review</span>
+                    <iconify-icon icon="lucide:send" aria-hidden="true"></iconify-icon>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Approval Route Card -->
+          <aside class="pres-route-card" aria-label="Approval route">
+            <p class="pres-route-eyebrow">Approval route</p>
+            <ol id="approval-route-list" class="pres-route-list"></ol>
+          </aside>
+        </div>
+
+        <!-- Reviewer Note -->
+        <section class="pres-reviewer-card" aria-labelledby="reviewer-note-heading">
+          <h2 id="reviewer-note-heading" class="pres-section-heading">Reviewer note</h2>
+          <blockquote class="pres-reviewer-quote">
+            <p id="reviewer-note-text" class="pres-reviewer-text">
+              “The program structure is sound. Please confirm the sound-system estimate before I pass this forward.”
+            </p>
+            <footer id="reviewer-note-meta" class="pres-reviewer-meta">
+              Prof. Sarah Jenkins · 19 Sep, 11:12
+            </footer>
+          </blockquote>
+        </section>
+
+        <p id="edit-live-announce" class="sr-only" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <!-- Native Confirmation Dialog for Draft Recall -->
+    <dialog
+      id="recall-confirm-dialog"
+      class="pres-confirm-dialog"
+      aria-labelledby="recall-dialog-title"
+      closedby="any"
+    >
+      <h1 id="recall-dialog-title" class="pres-confirm-title">Recall event to Draft?</h1>
+      <p id="recall-dialog-body" class="pres-confirm-body">
+        Recalling pauses the current review and unlocks all event details for editing. You can resubmit once your updates are complete.
+      </p>
+      <form method="dialog" class="pres-confirm-actions">
+        <button type="submit" value="cancel" class="pres-btn-secondary" autofocus>Keep in review</button>
+        <button type="submit" value="confirm" class="pres-btn-primary">Recall to Draft</button>
+      </form>
+    </dialog>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/app.js"></script>
+    <script src="../../js/president/edit-event.js"></script>
+  </body>
+</html>

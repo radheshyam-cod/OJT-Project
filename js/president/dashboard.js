@@ -253,15 +253,25 @@
     }
 
     let localDrafts = [];
+    let localOverrides = {};
     try {
       const rawDrafts = localStorage.getItem("ems_president_drafts");
-      const parsed = rawDrafts ? JSON.parse(rawDrafts) : [];
-      if (Array.isArray(parsed)) localDrafts = parsed;
+      const parsedDrafts = rawDrafts ? JSON.parse(rawDrafts) : [];
+      if (Array.isArray(parsedDrafts)) localDrafts = parsedDrafts;
+
+      const rawOverrides = localStorage.getItem("ems_president_overrides");
+      const parsedOverrides = rawOverrides ? JSON.parse(rawOverrides) : {};
+      if (parsedOverrides && typeof parsedOverrides === "object" && !Array.isArray(parsedOverrides)) {
+        localOverrides = parsedOverrides;
+      }
     } catch (_err) {
       localDrafts = [];
+      localOverrides = {};
     }
 
-    const baseEvents = Array.isArray(presidentEvents) ? presidentEvents : [];
+    const baseEvents = (Array.isArray(presidentEvents) ? presidentEvents : []).map((evt) =>
+      localOverrides[evt.id] ? { ...evt, ...localOverrides[evt.id] } : evt
+    );
     const baseIds = new Set(baseEvents.map((e) => e.id));
     assignedEvents = [...localDrafts.filter((d) => d && !baseIds.has(d.id)), ...baseEvents];
 
