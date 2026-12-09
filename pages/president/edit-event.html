@@ -50,6 +50,9 @@
           <div>
             <!-- Locked Read-Only Summary -->
             <section id="locked-summary-view" class="pres-dossier-summary" aria-labelledby="summary-event-title">
+              <div id="summary-poster-wrap" class="pres-summary-poster" hidden>
+                <img id="summary-poster-img" src="" alt="" />
+              </div>
               <h2 id="summary-event-title" class="pres-dossier-summary-title">Nocturne ’24 — Annual Arts Evening</h2>
               <p id="summary-event-desc" class="pres-dossier-summary-desc">
                 An evening of student performance, original music, and collaborative art across the college.
@@ -225,6 +228,55 @@
                     <span id="edit-venue-error" class="pres-field-error" hidden></span>
                   </div>
                 </div>
+
+                <div class="pres-field" id="edit-poster-upload">
+                  <span class="pres-field-label">Event poster</span>
+                  <label for="edit-poster-file" class="pres-poster-dropzone" data-poster-dropzone data-poster-empty>
+                    <input
+                      type="file"
+                      id="edit-poster-file"
+                      name="poster"
+                      class="pres-poster-input"
+                      accept="image/png,image/jpeg,image/webp"
+                      aria-describedby="edit-poster-specs edit-poster-error"
+                      data-poster-input
+                    />
+                    <span class="pres-poster-badge-icon" aria-hidden="true">
+                      <iconify-icon icon="lucide:image-plus"></iconify-icon>
+                    </span>
+                    <span class="pres-poster-prompt">
+                      Drag and drop your poster here, or <span class="pres-poster-browse">browse files</span>
+                    </span>
+                    <span id="edit-poster-specs" class="pres-poster-specs">
+                      PNG, JPG, or WebP · Max 5 MB · Recommended 1600 × 900 px
+                    </span>
+                  </label>
+
+                  <div class="pres-poster-preview-card" data-poster-preview hidden>
+                    <div class="pres-poster-frame">
+                      <img class="pres-poster-img" data-poster-img src="" alt="" />
+                    </div>
+                    <div class="pres-poster-bar">
+                      <div class="pres-poster-file-info">
+                        <p class="pres-poster-filename" data-poster-filename></p>
+                        <p class="pres-poster-meta" data-poster-meta></p>
+                      </div>
+                      <div class="pres-poster-actions">
+                        <button type="button" class="pres-btn-secondary" data-poster-replace>
+                          <iconify-icon icon="lucide:refresh-cw" aria-hidden="true"></iconify-icon>
+                          <span>Replace</span>
+                        </button>
+                        <button type="button" class="pres-poster-btn-danger" data-poster-remove>
+                          <iconify-icon icon="lucide:trash-2" aria-hidden="true"></iconify-icon>
+                          <span>Remove</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p id="edit-poster-error" class="pres-field-error" data-poster-error role="alert" hidden></p>
+                  <p class="sr-only" data-poster-status aria-live="polite"></p>
+                </div>
               </div>
 
               <div class="pres-edit-form-actions">
@@ -283,6 +335,7 @@
 
     <script src="../../js/config.js"></script>
     <script src="../../js/app.js"></script>
+    <script src="../../js/president/poster-upload.js"></script>
     <script src="../../js/president/edit-event.js"></script>
   </body>
 </html>

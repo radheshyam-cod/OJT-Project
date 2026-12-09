@@ -1723,3 +1723,729 @@
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Event Poster Upload UI (.pres-poster-*)
+   ========================================================================== */
+
+.pres-poster-dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.625rem;
+  min-block-size: 11rem;
+  padding: 1.5rem 1.25rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--background);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.pres-poster-dropzone:hover,
+.pres-poster-dropzone--active {
+  border-color: var(--tertiary);
+  background-color: var(--muted);
+}
+
+.pres-poster-dropzone:has(.pres-poster-input:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-color: var(--tertiary);
+}
+
+.pres-poster-dropzone--error {
+  border-color: var(--destructive);
+}
+
+.pres-poster-dropzone[hidden] {
+  display: none;
+}
+
+.pres-poster-input {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.pres-poster-badge-icon {
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: var(--radius);
+  background-color: var(--accent);
+  color: var(--tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.pres-poster-prompt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.pres-poster-browse {
+  color: var(--tertiary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pres-poster-specs {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.pres-poster-preview-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--background);
+  overflow: clip;
+}
+
+.pres-poster-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  background-color: var(--secondary);
+}
+
+.pres-poster-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pres-poster-bar {
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: var(--card);
+  border-block-start: 1px solid var(--border);
+}
+
+.pres-poster-file-info {
+  min-inline-size: 0;
+  flex: 1 1 12rem;
+}
+
+.pres-poster-filename {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pres-poster-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-block-start: 0.125rem;
+}
+
+.pres-poster-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pres-poster-btn-danger {
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--destructive);
+  background-color: var(--card);
+  color: var(--destructive);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.pres-poster-btn-danger:hover {
+  background-color: rgba(168, 34, 30, 0.08);
+}
+
+/* Live Preview & Summary Poster Banner Integration */
+.pres-preview-banner {
+  position: relative;
+  overflow: clip;
+}
+
+.pres-preview-poster-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pres-preview-poster-img[hidden] {
+  display: none;
+}
+
+.pres-summary-poster {
+  margin-block-end: 1.25rem;
+  border-radius: var(--radius);
+  overflow: clip;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 9;
+  background-color: var(--muted);
+}
+
+.pres-summary-poster[hidden] {
+  display: none;
+}
+
+.pres-summary-poster img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pres-event-thumb {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pres-exit-btn,
+  .pres-input,
+  .pres-select,
+  .pres-textarea,
+  .pres-btn-secondary,
+  .pres-btn-primary,
+  .pres-recall-btn,
+  .pres-poster-dropzone {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Event Management Overview Page (.pres-overview-*)
+   ========================================================================== */
+
+.pres-overview-header {
+  block-size: 4rem;
+  background-color: var(--card);
+  border-block-end: 1px solid var(--border);
+  padding-inline: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pres-overview-main {
+  flex: 1;
+  inline-size: 100%;
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.pres-overview-hero {
+  border-radius: var(--radius-xl);
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  box-shadow: var(--shadow-md);
+  overflow: clip;
+}
+
+.pres-overview-hero-top {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.pres-overview-icon-box {
+  inline-size: 6rem;
+  block-size: 6rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--tertiary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.75rem;
+  flex-shrink: 0;
+  overflow: clip;
+}
+
+.pres-overview-hero-info {
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.pres-overview-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pres-overview-status-badge {
+  border-radius: 9999px;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pres-overview-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+
+.pres-overview-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  margin-block-start: 0.625rem;
+  color: var(--secondary-foreground);
+}
+
+.pres-overview-meta {
+  margin-block-start: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  font-size: 0.875rem;
+  color: var(--pres-sidebar-muted);
+}
+
+.pres-overview-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.pres-actions-wrap {
+  position: relative;
+  align-self: flex-start;
+}
+
+.pres-actions-trigger {
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--tertiary);
+  background-color: transparent;
+  color: var(--secondary-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 150ms ease;
+}
+
+.pres-actions-trigger:hover,
+.pres-actions-trigger[aria-expanded="true"] {
+  background-color: var(--tertiary);
+}
+
+.pres-actions-menu {
+  margin: 0;
+  padding: 0.375rem;
+  min-inline-size: 13.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-md);
+}
+
+@supports not (position-area: block-end) {
+  .pres-actions-menu {
+    position: fixed;
+    inset: auto;
+  }
+}
+
+.pres-actions-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.pres-actions-menu-item {
+  min-block-size: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--card-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  inline-size: 100%;
+  text-align: start;
+}
+
+.pres-actions-menu-item:hover,
+.pres-actions-menu-item:focus-visible {
+  background-color: var(--muted);
+  color: var(--tertiary);
+}
+
+.pres-overview-tabs {
+  display: flex;
+  overflow-x: auto;
+  border-block-start: 1px solid var(--tertiary);
+  padding-inline: 1rem;
+  scrollbar-width: thin;
+}
+
+.pres-overview-tab {
+  white-space: nowrap;
+  padding: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pres-sidebar-muted);
+  border-block-end: 2px solid transparent;
+  transition: color 150ms ease;
+}
+
+.pres-overview-tab:hover {
+  color: var(--secondary-foreground);
+}
+
+.pres-overview-tab--active {
+  color: var(--secondary-foreground);
+  font-weight: 600;
+  border-block-end-color: var(--primary);
+}
+
+.pres-overview-grid {
+  margin-block-start: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pres-overview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pres-overview-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.pres-overview-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pres-overview-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.875rem;
+  line-height: 1.2;
+  margin-block-start: 0.25rem;
+}
+
+.pres-overview-pill-accent {
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: var(--tertiary);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pres-timeline-grid {
+  margin-block-start: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.pres-timeline-item {
+  border-inline-start: 2px solid var(--border);
+  padding-inline-start: 1rem;
+}
+
+.pres-timeline-item--primary {
+  border-inline-start-color: var(--primary);
+}
+
+.pres-timeline-item--tertiary {
+  border-inline-start-color: var(--tertiary);
+}
+
+.pres-timeline-time {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.pres-timeline-task {
+  font-weight: 600;
+  margin-block-start: 0.25rem;
+  color: var(--foreground);
+}
+
+.pres-timeline-meta {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-block-start: 0.25rem;
+}
+
+.pres-roster-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tertiary);
+}
+
+.pres-roster-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pres-roster-list {
+  margin-block-start: 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.pres-roster-row {
+  padding-block: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.pres-roster-row:last-child {
+  border-block-end: 0;
+}
+
+.pres-roster-name {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.pres-roster-txn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-block-start: 0.125rem;
+}
+
+.pres-roster-status {
+  border-radius: 9999px;
+  background-color: var(--muted);
+  color: var(--tertiary);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.pres-quick-stack {
+  margin-block-start: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pres-quick-btn {
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.pres-quick-btn:hover {
+  border-color: var(--tertiary);
+  background-color: var(--muted);
+}
+
+.pres-quick-btn--primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.pres-quick-btn--primary:hover {
+  filter: brightness(0.96);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.pres-finance-card {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+
+.pres-finance-amount {
+  font-family: var(--font-mono);
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-block-start: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pres-finance-sub {
+  margin-block-start: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--pres-sidebar-muted);
+}
+
+.pres-finance-progress {
+  margin-block-start: 1.25rem;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--tertiary);
+  overflow: hidden;
+  display: block;
+}
+
+.pres-finance-progress::-webkit-progress-bar {
+  background-color: var(--tertiary);
+  border-radius: 9999px;
+}
+
+.pres-finance-progress::-webkit-progress-value {
+  background-color: var(--primary);
+  border-radius: 9999px;
+}
+
+.pres-finance-progress::-moz-progress-bar {
+  background-color: var(--primary);
+  border-radius: 9999px;
+}
+
+.pres-finance-link {
+  display: inline-block;
+  margin-block-start: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.pres-finance-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pres-poster-dialog {
+  inline-size: min(34rem, calc(100% - 2rem));
+}
+
+.pres-poster-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1rem;
+}
+
+@media (min-width: 640px) {
+  .pres-timeline-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .pres-overview-header {
+    padding-inline: 2rem;
+  }
+
+  .pres-overview-main {
+    padding: 2rem;
+  }
+
+  .pres-overview-hero-top {
+    padding: 2rem;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .pres-actions-wrap {
+    align-self: center;
+  }
+
+  .pres-overview-tabs {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pres-overview-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pres-exit-btn,
+  .pres-input,
+  .pres-select,
+  .pres-textarea,
+  .pres-btn-secondary,
+  .pres-btn-primary,
+  .pres-recall-btn,
+  .pres-poster-dropzone,
+  .pres-actions-trigger,
+  .pres-overview-tab,
+  .pres-quick-btn {
+    transition: none;
+  }
+}

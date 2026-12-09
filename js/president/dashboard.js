@@ -147,11 +147,15 @@
         const catToneClass = evt.iconTone === "accent" ? "pres-category-pill--accent" : "pres-category-pill--muted";
         const statusClass = STATUS_CLASS_MAP[evt.status] || "pres-status-pill--draft";
 
+        const mediaInner = evt.posterDataUrl
+          ? `<img src="${esc(evt.posterDataUrl)}" alt="" class="pres-event-thumb" />`
+          : `<iconify-icon icon="${esc(evt.icon || "lucide:calendar")}"></iconify-icon>`;
+
         return `
           <article class="pres-event-card">
             <div class="pres-event-top">
               <div class="pres-event-icon ${iconToneClass}" aria-hidden="true">
-                <iconify-icon icon="${esc(evt.icon || "lucide:calendar")}"></iconify-icon>
+                ${mediaInner}
               </div>
               <div class="pres-event-main">
                 <div class="pres-event-head">
@@ -178,7 +182,7 @@
                   ${esc(evt.milestoneLabel)}
                   <span class="pres-event-due-time">${esc(evt.milestoneTime)}</span>
                 </p>
-                <a href="edit-event.html?id=${esc(evt.id)}" class="pres-manage-btn">
+                <a href="event-overview.html?id=${esc(evt.id)}" class="pres-manage-btn">
                   Manage Event
                 </a>
               </div>

@@ -222,11 +222,71 @@
                   </div>
                 </fieldset>
 
-                <!-- Section 3: Personnel -->
+                <!-- Section 3: Event Poster -->
+                <fieldset class="pres-dossier-fieldset">
+                  <legend class="sr-only">Event poster</legend>
+                  <div class="pres-section-head pres-section-head--plain">
+                    <span class="pres-step-num pres-step-num--secondary" aria-hidden="true">3</span>
+                    <div>
+                      <h2 class="pres-section-heading">Event poster</h2>
+                      <p class="pres-section-sub">Upload a wide 16:9 visual for the student portal and event cards.</p>
+                    </div>
+                  </div>
+
+                  <div class="pres-section-body" id="create-poster-upload">
+                    <label for="create-poster-file" class="pres-poster-dropzone" data-poster-dropzone data-poster-empty>
+                      <input
+                        type="file"
+                        id="create-poster-file"
+                        name="poster"
+                        class="pres-poster-input"
+                        accept="image/png,image/jpeg,image/webp"
+                        aria-describedby="create-poster-specs create-poster-error"
+                        data-poster-input
+                      />
+                      <span class="pres-poster-badge-icon" aria-hidden="true">
+                        <iconify-icon icon="lucide:image-plus"></iconify-icon>
+                      </span>
+                      <span class="pres-poster-prompt">
+                        Drag and drop your poster here, or <span class="pres-poster-browse">browse files</span>
+                      </span>
+                      <span id="create-poster-specs" class="pres-poster-specs">
+                        PNG, JPG, or WebP · Max 5 MB · Recommended 1600 × 900 px
+                      </span>
+                    </label>
+
+                    <div class="pres-poster-preview-card" data-poster-preview hidden>
+                      <div class="pres-poster-frame">
+                        <img class="pres-poster-img" data-poster-img src="" alt="" />
+                      </div>
+                      <div class="pres-poster-bar">
+                        <div class="pres-poster-file-info">
+                          <p class="pres-poster-filename" data-poster-filename></p>
+                          <p class="pres-poster-meta" data-poster-meta></p>
+                        </div>
+                        <div class="pres-poster-actions">
+                          <button type="button" class="pres-btn-secondary" data-poster-replace>
+                            <iconify-icon icon="lucide:refresh-cw" aria-hidden="true"></iconify-icon>
+                            <span>Replace</span>
+                          </button>
+                          <button type="button" class="pres-poster-btn-danger" data-poster-remove>
+                            <iconify-icon icon="lucide:trash-2" aria-hidden="true"></iconify-icon>
+                            <span>Remove</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p id="create-poster-error" class="pres-field-error" data-poster-error role="alert" hidden></p>
+                    <p class="sr-only" data-poster-status aria-live="polite"></p>
+                  </div>
+                </fieldset>
+
+                <!-- Section 4: Personnel -->
                 <fieldset class="pres-dossier-fieldset">
                   <legend class="sr-only">Personnel</legend>
                   <div class="pres-section-head pres-section-head--plain">
-                    <span class="pres-step-num pres-step-num--secondary" aria-hidden="true">3</span>
+                    <span class="pres-step-num pres-step-num--secondary" aria-hidden="true">4</span>
                     <div>
                       <h2 class="pres-section-heading">Personnel</h2>
                       <p class="pres-section-sub">Assigned by event category and faculty workload.</p>
@@ -265,8 +325,9 @@
           <!-- Sticky Student Portal Live Preview -->
           <aside class="pres-preview-aside" aria-label="Live student portal preview">
             <article class="pres-preview-card">
-              <div class="pres-preview-banner" aria-hidden="true">
-                <iconify-icon id="preview-icon" icon="lucide:mic-2"></iconify-icon>
+              <div class="pres-preview-banner">
+                <iconify-icon id="preview-icon" icon="lucide:mic-2" aria-hidden="true"></iconify-icon>
+                <img id="preview-poster-img" class="pres-preview-poster-img" src="" alt="" hidden />
               </div>
 
               <div class="pres-preview-body">
@@ -292,7 +353,7 @@
                   </p>
                 </div>
 
-                <div class="pres-preview-note">
+                <div id="preview-note-box" class="pres-preview-note">
                   Your poster and approved details will appear here after submission.
                 </div>
               </div>
@@ -304,6 +365,7 @@
 
     <script src="../../js/config.js"></script>
     <script src="../../js/app.js"></script>
+    <script src="../../js/president/poster-upload.js"></script>
     <script src="../../js/president/create-event.js"></script>
   </body>
 </html>

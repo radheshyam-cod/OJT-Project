@@ -22,6 +22,7 @@
     Sports: { icon: "lucide:trophy", tone: "accent", reviewer: "Coach Arjun Kapoor", reviewerRole: "Athletics" }
   };
 
+  const headerBackEl = document.querySelector(".pres-edit-back");
   const headerTitleEl = document.getElementById("edit-header-title");
   const headerStatusEl = document.getElementById("edit-header-status");
   const eyebrowEl = document.getElementById("edit-eyebrow");
@@ -34,6 +35,8 @@
   const bannerActionsEl = document.getElementById("edit-banner-actions");
 
   const lockedViewEl = document.getElementById("locked-summary-view");
+  const summaryPosterWrapEl = document.getElementById("summary-poster-wrap");
+  const summaryPosterImgEl = document.getElementById("summary-poster-img");
   const summaryTitleEl = document.getElementById("summary-event-title");
   const summaryDescEl = document.getElementById("summary-event-desc");
   const summaryScheduleEl = document.getElementById("summary-schedule");
@@ -59,6 +62,18 @@
   const liveAnnounceEl = document.getElementById("edit-live-announce");
 
   const recallDialog = document.getElementById("recall-confirm-dialog");
+  const posterUploadRoot = document.getElementById("edit-poster-upload");
+  let currentPoster = null;
+
+  const posterUploader =
+    posterUploadRoot && window.PresidentPosterUpload
+      ? window.PresidentPosterUpload.mount({
+          root: posterUploadRoot,
+          onChange: (poster) => {
+            currentPoster = poster;
+          }
+        })
+      : null;
 
   const FIELD_CONFIG = [
     { el: titleInput, errEl: document.getElementById("edit-title-error"), label: "Event title" },
@@ -279,6 +294,20 @@
       }
     });
     updateDescCounter();
+    if (posterUploader) {
+      if (evt.posterDataUrl) {
+        currentPoster = {
+          dataUrl: evt.posterDataUrl,
+          name: evt.posterName || "event-poster.jpg",
+          sizeLabel: evt.posterSizeLabel || "",
+          dimensions: evt.posterDimensions || ""
+        };
+        posterUploader.setPoster(currentPoster);
+      } else {
+        currentPoster = null;
+        posterUploader.clear();
+      }
+    }
   }
 
   function ensureOption(selectEl, value) {
@@ -295,6 +324,9 @@
     const status = evt.status || "Draft";
     const statusCls = STATUS_CLASS_MAP[status] || "pres-status-pill--draft";
 
+    if (headerBackEl && evt.id) {
+      headerBackEl.href = `event-overview.html?id=${encodeURIComponent(evt.id)}`;
+    }
     if (headerTitleEl) headerTitleEl.textContent = evt.title || "Event Dossier";
     if (headerStatusEl) {
       headerStatusEl.textContent = status;
@@ -377,6 +409,17 @@
       if (lockedViewEl) lockedViewEl.hidden = false;
 
       if (summaryTitleEl) summaryTitleEl.textContent = evt.fullTitle || evt.title;
+      if (summaryPosterWrapEl && summaryPosterImgEl) {
+        if (evt.posterDataUrl) {
+          summaryPosterImgEl.src = evt.posterDataUrl;
+          summaryPosterImgEl.alt = `${evt.title || "Event"} poster`;
+          summaryPosterWrapEl.hidden = false;
+        } else {
+          summaryPosterImgEl.removeAttribute("src");
+          summaryPosterImgEl.alt = "";
+          summaryPosterWrapEl.hidden = true;
+        }
+      }
       if (summaryDescEl) summaryDescEl.textContent = evt.description || "No description provided.";
       if (summaryScheduleEl) {
         summaryScheduleEl.textContent =
@@ -427,7 +470,11 @@
       stageIndex: nextStatus === "With Teacher" ? 2 : 1,
       milestoneLabel: nextStatus === "With Teacher" ? "Review due" : "Saved draft",
       milestoneTime: nextStatus === "With Teacher" ? "Pending teacher" : formatShortDate(dateVal),
-      submittedAt: nextStatus === "With Teacher" ? "Just now" : "Not yet submitted"
+      submittedAt: nextStatus === "With Teacher" ? "Just now" : "Not yet submitted",
+      posterDataUrl: currentPoster ? currentPoster.dataUrl : "",
+      posterName: currentPoster ? currentPoster.name : "",
+      posterSizeLabel: currentPoster ? currentPoster.sizeLabel : "",
+      posterDimensions: currentPoster ? currentPoster.dimensions : ""
     };
   }
 

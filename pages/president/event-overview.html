@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Event Management Overview for student presidents: operational timeline, latest registrations, quick actions, poster management, and budget position."
+    />
+    <title>Event Management Overview — Obsidian Ledger</title>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script>
+    <link rel="stylesheet" href="../../css/main.css" />
+    <link rel="stylesheet" href="../../css/pages/president.css" />
+  </head>
+  <body class="theme-president">
+    <a href="#main-content" class="pres-skip-link">Skip to main content</a>
+
+    <div class="app-shell">
+      <header class="pres-overview-header">
+        <a href="dashboard.html" class="pres-create-brand" aria-label="Back to President Dashboard">
+          <span class="pres-create-mark" aria-hidden="true">O</span>
+          <span class="pres-create-brand-name">Obsidian Ledger</span>
+        </a>
+
+        <div class="flex items-center gap-3">
+          <a href="../shared/notifications.html" class="btn-icon" aria-label="View notifications">
+            <iconify-icon icon="lucide:bell" class="text-xl" aria-hidden="true"></iconify-icon>
+            <span data-notification-dot class="notif-dot hidden"></span>
+          </a>
+          <a href="../shared/profile.html" aria-label="Open president profile">
+            <img
+              data-user-avatar
+              src="https://randomuser.me/api/portraits/men/32.jpg"
+              alt="Aarav Sharma profile portrait"
+              class="avatar"
+              width="36"
+              height="36"
+            />
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="pres-overview-main">
+        <!-- Event Hero Banner & Section Tabs -->
+        <section class="pres-overview-hero" aria-labelledby="overview-event-title">
+          <div class="pres-overview-hero-top">
+            <div id="overview-icon-box" class="pres-overview-icon-box" aria-hidden="true">
+              <iconify-icon id="overview-hero-icon" icon="lucide:mic-2"></iconify-icon>
+            </div>
+
+            <div class="pres-overview-hero-info">
+              <div class="pres-overview-badges">
+                <span id="overview-status-badge" class="pres-overview-status-badge">With Teacher</span>
+                <span id="overview-category-eyebrow" class="pres-overview-eyebrow">Cultural · Event dossier</span>
+              </div>
+              <h1 id="overview-event-title" class="pres-overview-title">Nocturne ’24</h1>
+              <p class="pres-overview-meta">
+                <span class="pres-overview-meta-item">
+                  <iconify-icon icon="lucide:calendar" aria-hidden="true"></iconify-icon>
+                  <span id="overview-schedule">21 September 2024 · 17:00–21:00</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="pres-overview-meta-item">
+                  <iconify-icon icon="lucide:map-pin" aria-hidden="true"></iconify-icon>
+                  <span id="overview-venue">Main Hall</span>
+                </span>
+              </p>
+            </div>
+
+            <div class="pres-actions-wrap">
+              <button
+                type="button"
+                id="overview-actions-btn"
+                class="pres-actions-trigger"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="overview-actions-menu"
+              >
+                <span>Actions</span>
+                <iconify-icon icon="lucide:chevron-down" aria-hidden="true"></iconify-icon>
+              </button>
+              <div
+                id="overview-actions-menu"
+                class="pres-actions-menu"
+                role="menu"
+                aria-labelledby="overview-actions-btn"
+                hidden
+              >
+                <div class="pres-actions-menu-list">
+                  <button type="button" role="menuitem" id="menu-open-poster" class="pres-actions-menu-item">
+                    <iconify-icon icon="lucide:image-plus" aria-hidden="true"></iconify-icon>
+                    <span>Manage event poster</span>
+                  </button>
+                  <a id="menu-edit-link" role="menuitem" href="edit-event.html" class="pres-actions-menu-item">
+                    <iconify-icon icon="lucide:pencil" aria-hidden="true"></iconify-icon>
+                    <span>Edit event dossier</span>
+                  </a>
+                  <a id="menu-budget-link" role="menuitem" href="budget.html" class="pres-actions-menu-item">
+                    <iconify-icon icon="lucide:wallet" aria-hidden="true"></iconify-icon>
+                    <span>Open budget ledger</span>
+                  </a>
+                  <a role="menuitem" href="dashboard.html" class="pres-actions-menu-item">
+                    <iconify-icon icon="lucide:arrow-left" aria-hidden="true"></iconify-icon>
+                    <span>Back to dashboard</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nav id="overview-tabs" class="pres-overview-tabs" aria-label="Event management sections">
+            <a href="event-overview.html" data-tab-target="event-overview.html" class="pres-overview-tab pres-overview-tab--active" aria-current="page">Overview</a>
+            <a href="budget.html" data-tab-target="budget.html" class="pres-overview-tab">Budget</a>
+            <a href="permissions.html" data-tab-target="permissions.html" class="pres-overview-tab">Permissions</a>
+            <a href="permissions.html#co-organizers" data-tab-target="permissions.html" data-tab-hash="#co-organizers" class="pres-overview-tab">Co-organizers</a>
+            <a href="registrations.html" data-tab-target="registrations.html" class="pres-overview-tab">Registrations</a>
+            <a href="attendance.html" data-tab-target="attendance.html" class="pres-overview-tab">Attendance</a>
+            <a href="expenses.html" data-tab-target="expenses.html" class="pres-overview-tab">Expenses</a>
+            <a href="statistics.html" data-tab-target="statistics.html" class="pres-overview-tab">Report</a>
+          </nav>
+        </section>
+
+        <!-- Main Two-Column Overview Grid -->
+        <div class="pres-overview-grid">
+          <!-- Left Column: Operational Status + Latest Registrations -->
+          <div class="pres-overview-col">
+            <section class="pres-overview-card" aria-labelledby="operational-heading">
+              <div class="pres-overview-card-head">
+                <div>
+                  <p class="pres-kpi-label">Operational status</p>
+                  <h2 id="operational-heading" class="pres-overview-card-title">Everything is on track</h2>
+                </div>
+                <span id="overview-actions-due" class="pres-overview-pill-accent">2 actions due</span>
+              </div>
+
+              <div class="pres-timeline-grid">
+                <div class="pres-timeline-item pres-timeline-item--primary">
+                  <p class="pres-timeline-time">Today · 16:00</p>
+                  <p class="pres-timeline-task">Confirm stage layout</p>
+                  <p class="pres-timeline-meta">Facilities team</p>
+                </div>
+                <div class="pres-timeline-item pres-timeline-item--tertiary">
+                  <p id="timeline-reg-time" class="pres-timeline-time">Tomorrow · 10:00</p>
+                  <p class="pres-timeline-task">Close registrations</p>
+                  <p id="timeline-reg-count" class="pres-timeline-meta">142 / 150 filled</p>
+                </div>
+                <div class="pres-timeline-item">
+                  <p id="timeline-checkin-time" class="pres-timeline-time">21 Sep · 15:30</p>
+                  <p class="pres-timeline-task">Open check-in desk</p>
+                  <p class="pres-timeline-meta">QR roster ready</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="pres-overview-card" aria-labelledby="latest-reg-heading">
+              <div class="pres-overview-card-head">
+                <div>
+                  <p class="pres-kpi-label">Latest registrations</p>
+                  <h2 id="latest-reg-heading" class="pres-overview-card-title">Arrivals, ready to welcome</h2>
+                </div>
+                <a id="overview-roster-link" href="registrations.html" class="pres-roster-link">View roster</a>
+              </div>
+
+              <ul id="overview-roster-list" class="pres-roster-list">
+                <li class="pres-roster-row">
+                  <div>
+                    <p class="pres-roster-name">Meera Iyer</p>
+                    <p class="pres-roster-txn">TXN-88514 · Architecture</p>
+                  </div>
+                  <span class="pres-roster-status">Registered</span>
+                </li>
+                <li class="pres-roster-row">
+                  <div>
+                    <p class="pres-roster-name">Kabir Mehta</p>
+                    <p class="pres-roster-txn">TXN-88515 · Economics</p>
+                  </div>
+                  <span class="pres-roster-status">Registered</span>
+                </li>
+                <li class="pres-roster-row">
+                  <div>
+                    <p class="pres-roster-name">Rhea Thomas</p>
+                    <p class="pres-roster-txn">TXN-88516 · Literature</p>
+                  </div>
+                  <span class="pres-roster-status">Registered</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Right Column: Quick Actions + Financial Position -->
+          <aside class="pres-overview-col" aria-label="Event shortcuts and finances">
+            <section class="pres-overview-card" aria-labelledby="quick-actions-heading">
+              <h2 id="quick-actions-heading" class="pres-kpi-label">Quick actions</h2>
+              <div class="pres-quick-stack">
+                <a id="qa-edit-event" href="edit-event.html" class="pres-quick-btn pres-quick-btn--primary">
+                  <span>Edit event</span>
+                  <iconify-icon icon="lucide:pencil" aria-hidden="true"></iconify-icon>
+                </a>
+                <button type="button" id="qa-upload-poster" class="pres-quick-btn">
+                  <span>Manage event poster</span>
+                  <iconify-icon icon="lucide:image-plus" aria-hidden="true"></iconify-icon>
+                </button>
+                <a id="qa-open-checkin" href="attendance.html" class="pres-quick-btn">
+                  <span>Open check-in</span>
+                  <iconify-icon icon="lucide:scan-line" aria-hidden="true"></iconify-icon>
+                </a>
+                <a id="qa-add-expense" href="expenses.html" class="pres-quick-btn">
+                  <span>Add expense</span>
+                  <iconify-icon icon="lucide:plus" aria-hidden="true"></iconify-icon>
+                </a>
+                <a id="qa-request-perm" href="permissions.html" class="pres-quick-btn">
+                  <span>Request permission</span>
+                  <iconify-icon icon="lucide:shield" aria-hidden="true"></iconify-icon>
+                </a>
+              </div>
+            </section>
+
+            <section class="pres-finance-card" aria-labelledby="finance-heading">
+              <h2 id="finance-heading" class="pres-route-eyebrow">Financial position</h2>
+              <p id="overview-budget-remaining" class="pres-finance-amount">₹8,800</p>
+              <p id="overview-budget-sub" class="pres-finance-sub">Remaining of approved ₹25,000</p>
+              <progress
+                id="overview-budget-progress"
+                class="pres-finance-progress"
+                value="16200"
+                max="25000"
+                aria-label="Approved budget utilized"
+              ></progress>
+              <a id="overview-budget-link" href="budget.html" class="pres-finance-link">
+                Open budget ledger →
+              </a>
+            </section>
+          </aside>
+        </div>
+
+        <p id="overview-live-announce" class="sr-only" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <!-- Poster Upload Modal Dialog -->
+    <dialog
+      id="overview-poster-dialog"
+      class="pres-confirm-dialog pres-poster-dialog"
+      aria-labelledby="poster-dialog-title"
+      closedby="any"
+    >
+      <div class="pres-poster-dialog-head">
+        <div>
+          <p class="eyebrow">Student portal media</p>
+          <h1 id="poster-dialog-title" class="pres-confirm-title">Event Poster</h1>
+        </div>
+        <button
+          type="button"
+          id="poster-dialog-close"
+          class="btn-icon"
+          aria-label="Close poster uploader"
+        >
+          <iconify-icon icon="lucide:x" class="text-xl" aria-hidden="true"></iconify-icon>
+        </button>
+      </div>
+
+      <div id="overview-poster-upload">
+        <label for="overview-poster-file" class="pres-poster-dropzone" data-poster-dropzone data-poster-empty>
+          <input
+            type="file"
+            id="overview-poster-file"
+            name="poster"
+            class="pres-poster-input"
+            accept="image/png,image/jpeg,image/webp"
+            aria-describedby="overview-poster-specs overview-poster-error"
+            data-poster-input
+          />
+          <span class="pres-poster-badge-icon" aria-hidden="true">
+            <iconify-icon icon="lucide:image-plus"></iconify-icon>
+          </span>
+          <span class="pres-poster-prompt">
+            Drag and drop your poster here, or <span class="pres-poster-browse">browse files</span>
+          </span>
+          <span id="overview-poster-specs" class="pres-poster-specs">
+            PNG, JPG, or WebP · Max 5 MB · Recommended 1600 × 900 px
+          </span>
+        </label>
+
+        <div class="pres-poster-preview-card" data-poster-preview hidden>
+          <div class="pres-poster-frame">
+            <img class="pres-poster-img" data-poster-img src="" alt="" />
+          </div>
+          <div class="pres-poster-bar">
+            <div class="pres-poster-file-info">
+              <p class="pres-poster-filename" data-poster-filename></p>
+              <p class="pres-poster-meta" data-poster-meta></p>
+            </div>
+            <div class="pres-poster-actions">
+              <button type="button" class="pres-btn-secondary" data-poster-replace>
+                <iconify-icon icon="lucide:refresh-cw" aria-hidden="true"></iconify-icon>
+                <span>Replace</span>
+              </button>
+              <button type="button" class="pres-poster-btn-danger" data-poster-remove>
+                <iconify-icon icon="lucide:trash-2" aria-hidden="true"></iconify-icon>
+                <span>Remove</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p id="overview-poster-error" class="pres-field-error mt-2" data-poster-error role="alert" hidden></p>
+        <p class="sr-only" data-poster-status aria-live="polite"></p>
+      </div>
+
+      <form method="dialog" class="pres-confirm-actions">
+        <button type="submit" value="close" class="pres-btn-primary" autofocus>Done</button>
+      </form>
+    </dialog>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/app.js"></script>
+    <script src="../../js/president/poster-upload.js"></script>
+    <script src="../../js/president/event-status.js"></script>
+  </body>
+</html>

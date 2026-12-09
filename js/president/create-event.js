@@ -31,12 +31,17 @@
   const stageBadgeEl = document.getElementById("create-stage-badge");
 
   const previewIcon = document.getElementById("preview-icon");
+  const previewPosterImg = document.getElementById("preview-poster-img");
+  const previewNoteBox = document.getElementById("preview-note-box");
   const previewTitle = document.getElementById("preview-title");
   const previewCategory = document.getElementById("preview-category");
   const previewDesc = document.getElementById("preview-description");
   const previewDatetime = document.getElementById("preview-datetime");
   const previewVenue = document.getElementById("preview-venue");
   const previewCapacity = document.getElementById("preview-capacity");
+
+  const posterUploadRoot = document.getElementById("create-poster-upload");
+  let currentPoster = null;
 
   const saveDraftBtn = document.getElementById("btn-save-draft");
   const saveExitBtn = document.getElementById("btn-save-exit");
@@ -163,6 +168,37 @@
     statusEl.classList.toggle("pres-form-status--error", isError);
   }
 
+  function syncPreviewPoster(poster) {
+    currentPoster = poster;
+    const hasPoster = Boolean(poster && poster.dataUrl);
+    if (previewPosterImg) {
+      if (hasPoster) {
+        previewPosterImg.src = poster.dataUrl;
+        previewPosterImg.alt = `${titleInput.value.trim() || "Event"} poster preview`;
+        previewPosterImg.hidden = false;
+      } else {
+        previewPosterImg.removeAttribute("src");
+        previewPosterImg.alt = "";
+        previewPosterImg.hidden = true;
+      }
+    }
+    if (previewIcon) {
+      previewIcon.style.display = hasPoster ? "none" : "";
+    }
+    if (previewNoteBox) {
+      previewNoteBox.textContent = hasPoster
+        ? "Poster attached and previewed above. Approved details will publish on submission."
+        : "Your poster and approved details will appear here after submission.";
+    }
+  }
+
+  if (posterUploadRoot && window.PresidentPosterUpload) {
+    window.PresidentPosterUpload.mount({
+      root: posterUploadRoot,
+      onChange: syncPreviewPoster
+    });
+  }
+
   function buildDraftRecord() {
     const catVal = categorySelect.value || "Cultural";
     const catMeta = CATEGORY_CONFIG[catVal] || CATEGORY_CONFIG.Cultural;
@@ -172,6 +208,7 @@
     return {
       id: existingId,
       title: titleInput.value.trim() || "Untitled Event",
+      fullTitle: titleInput.value.trim() || "Untitled Event",
       description: descInput.value.trim(),
       category: catVal,
       icon: catMeta.icon,
@@ -186,7 +223,11 @@
       registeredCount: 0,
       capacity: Number(capacityInput.value) || 150,
       milestoneLabel: "Saved draft",
-      milestoneTime: formatTimeDisplay(timeInput.value)
+      milestoneTime: formatTimeDisplay(timeInput.value),
+      posterDataUrl: currentPoster ? currentPoster.dataUrl : "",
+      posterName: currentPoster ? currentPoster.name : "",
+      posterSizeLabel: currentPoster ? currentPoster.sizeLabel : "",
+      posterDimensions: currentPoster ? currentPoster.dimensions : ""
     };
   }
 
@@ -200,6 +241,17 @@
       localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(next));
       return draft;
     } catch (_err) {
+      // Fallback without bulky image data if localStorage quota is exceeded
+      try {
+        const raw = localStorage.getItem(DRAFTS_STORAGE_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const compact = { ...draft, posterDataUrl: "" };
+        const next = Array.isArray(list) ? list.filter((item) => item.id !== compact.id) : [];
+        next.unshift(compact);
+        localStorage.setItem(DRAFTS_STORAGE_KEY, JSON.stringify(next));
+      } catch (_innerErr) {
+        // Ignore if storage is disabled
+      }
       return draft;
     }
   }
